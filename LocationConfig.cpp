@@ -142,18 +142,21 @@ void LocationConfig::addErrorPage(int statusCode, const std::string& errorFilePa
 	_errorPages[statusCode] = errorFilePath;
 }
 
+//walk URI segments left-to-right to locate the CGI script and seperate SCRIPT_NAME
+// from any trailing PATH_INFO (e.g. "/cgi-bin/hello.py/extra" -> "cgi-bin/hello.py").
 std::string LocationConfig::resolveScriptName(const std::string& uri) const {
-	size_t segStart = 1;
+	size_t segStart = 1; // skip leading '/'
 	while (segStart <= uri.length()) {
 		size_t slashPos = uri.find('/', segStart);
-		size_t segEnd = (slashPos == std::string::npos) ? uri.length() : slashPos;
+		size_t segEnd = (slashPos == std::string::npos) ? uri.length() : slashPos; //seg ends with next / or end of uri
 		std::string segment = uri.substr(segStart, segEnd - segStart);
 
+		//match the segment's extension against configured cgi_pass handlers
 		size_t dotPos = segment.find_last_of('.');
 		if (dotPos != std::string::npos) {
 			std::string ext = segment.substr(dotPos);
 			if (_cgiHandlers.find(ext) != _cgiHandlers.end()) {
-				return uri.substr(0, segEnd);
+				return uri.substr(0, segEnd); //stop here; anything after segEnd is PATH_INFO
 			}
 		}
 		if (slashPos == std::string::npos) {

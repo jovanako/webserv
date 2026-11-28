@@ -96,10 +96,10 @@ const LocationConfig* RequestHandler::findMatchingLocation(const ServerConfig& s
 
 		if (uri.find(locPath) == 0 && locPath.length() > longestMatch) {
 
-			bool isValidMatch = (locPath == "/") ||
-								(uri.length() == locPath.length()) ||
-								(locPath[locPath.length() - 1] == '/') ||
-								(uri[locPath.length()] == '/');
+			bool isValidMatch = (locPath == "/") || //root 
+								(uri.length() == locPath.length()) || //exact match
+								(locPath[locPath.length() - 1] == '/') || //local path ends with /
+								(uri[locPath.length()] == '/'); // next char in URI is /
 			
 			if (isValidMatch) {
 				longestMatch = locPath.length();
