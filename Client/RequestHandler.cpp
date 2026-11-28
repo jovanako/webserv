@@ -46,6 +46,7 @@ std::string RequestHandler::mimeTypeForExtension(const std::string& extension) {
 	if (extension == ".ico") return "image/x-icon";
 	if (extension == ".txt") return "text/plain";
 	if (extension == ".pdf") return "application/pdf";
+	//if (extension == ".svg") return "image/svg+xml";
 
 	// fallback for anything else
 	return "application/octet-stream";

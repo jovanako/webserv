@@ -208,6 +208,10 @@ std::string ConfigParser::resolveConfigPath(const std::string& path) const {
 	return normalizePath(_configDir + "/" + path, NULL);
 }
 
+/*If path is relative and envp provides an absolute PWD, ConfigParser::normalizePath first 
+prepends PWD to anchor it. It then splits the path on /, strips empty and . segments, resolves .. by 
+popping prior segments (clamping at / for absolute paths or preserving leading .. for relative ones), a
+nd joins the remaining segments back into a clean path (returning / or . if none remain).*/
 std::string ConfigParser::normalizePath(const std::string& path, char **envp) const {
 	std::string fullPath = path;
 	if (fullPath.empty() || fullPath[0] != '/') {
@@ -321,13 +325,14 @@ void ConfigParser::parseServerBlock() {
 	verifyToken("{");
 
 	while (_currentTokenIndex < _tokens.size() && _tokens[_currentTokenIndex] != "}") {
-		parseServerDirective(server, getNextToken());
+		parseServerDirective(server, getNextToken()); //whole master tree for possible directives
 	}
 	verifyToken("}");
-	addDefaultLocation(server);
+	addDefaultLocation(server); // adding defaults if no location provided
 	_servers.push_back(server);
 }
 
+//if location doesnt have a directive but serverdoes add that one, else set some defaults
 void ConfigParser::addServerDefaultsToLocation(const ServerConfig& server, LocationConfig& location) const {
 	if (location.getRoot().empty() && !server.getRoot().empty()) {
 		location.setRoot(server.getRoot());
@@ -443,7 +448,7 @@ void ConfigParser::parseLocationBlock(ServerConfig &server) {
 	verifyToken("{");
 
 	while (_currentTokenIndex < _tokens.size() && _tokens[_currentTokenIndex] != "}") {
-		parseLocationDirective(location, getNextToken());
+		parseLocationDirective(location, getNextToken()); //master tree but for location directives
 	}
 	verifyToken("}");
 	addServerDefaultsToLocation(server, location);
@@ -488,7 +493,7 @@ void ConfigParser::parseListenDirective(ServerConfig& server) {
 	std::string host;
 	std::string portStr;
 	parseListenTarget(token, host, portStr);
-	int port = parseListenPort(portStr);
+	int port = parseListenPort(portStr); //confirming appropriate port
 
 	server.setHost(host);
 	server.setPort(port);
