@@ -56,3 +56,17 @@ input[type="text"] {
     font-size: 1rem;
     margin-right: 0.5rem;
 }
+
+.card ul {
+    padding-left: 1.25rem;
+    line-height: 1.8;
+}
+
+.card a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
