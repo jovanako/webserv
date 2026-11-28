@@ -37,6 +37,7 @@ Client& Client::operator=(const Client& other) {
 		_virtualHosts = other._virtualHosts;
 		_clientIp = other._clientIp;
 		_lastActivity = other._lastActivity;
+		_defaultServer = other._defaultServer;
 	}
 	return *this;
 }
@@ -76,6 +77,7 @@ void Client::setClientState(ConnectionState state) {
 }
 
 void Client::setServer(const ServerConfig& server) {
+	_defaultServer = server;
 	_server = server;
 }
 
@@ -88,6 +90,7 @@ void Client::setClientIp(const std::string& clientIp) {
 	_parser.getRequest().setRemoteAddr(_clientIp);
 }
 
+//need host header for 1.1
 bool Client::getHostHeaderValue(std::string& hostValue) {
 	// if (_parser.getRequest().getVersion() != "HTTP/1.1") {
 	// 	return true;
@@ -254,6 +257,7 @@ void Client::resetForNextRequest() {
 	_response = HttpResponse();
 	_writeBuffer.clear();
 	_bytesSent = 0;
+	_server = _defaultServer;
 	_lastActivity = std::time(NULL);
 	_clientState = READING_HEADER;
 }

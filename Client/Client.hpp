@@ -45,6 +45,7 @@ class Client {
 		std::vector<ServerConfig>	_virtualHosts;
 		std::string					_clientIp;
 		time_t						_lastActivity;
+		ServerConfig				_defaultServer;
 
 		void		handleReadHeader();
 		bool		readPart();
