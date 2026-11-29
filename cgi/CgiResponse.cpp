@@ -1,23 +1,5 @@
 #include "CgiResponse.hpp"
 
-static std::string toLowerCopy(const std::string& value) {
-	std::string lowerValue = value;
-	for (size_t i = 0; i < lowerValue.length(); ++i) {
-		lowerValue[i] = static_cast<char>(std::tolower(
-			static_cast<unsigned char>(lowerValue[i])));
-	}
-	return lowerValue;
-}
-
-static std::string trimWhitespace(const std::string& str) {
-	size_t first = str.find_first_not_of(" \t\r\n");
-	if (first == std::string::npos) {
-		return "";
-	}
-	size_t last = str.find_last_not_of(" \t\r\n");
-	return str.substr(first, last - first + 1);
-}
-
 CgiResponse::CgiResponse()
 	: _statusCode(200),
 	  _headers(),
@@ -38,6 +20,24 @@ CgiResponse& CgiResponse::operator=(const CgiResponse& other) {
 }
 
 CgiResponse::~CgiResponse() {}
+
+static std::string toLowerCopy(const std::string& value) {
+	std::string lowerValue = value;
+	for (size_t i = 0; i < lowerValue.length(); ++i) {
+		lowerValue[i] = static_cast<char>(std::tolower(
+			static_cast<unsigned char>(lowerValue[i])));
+	}
+	return lowerValue;
+}
+
+static std::string trimWhitespace(const std::string& str) {
+	size_t first = str.find_first_not_of(" \t\r\n");
+	if (first == std::string::npos) {
+		return "";
+	}
+	size_t last = str.find_last_not_of(" \t\r\n");
+	return str.substr(first, last - first + 1);
+}
 
 int CgiResponse::getStatusCode() const {
 	return _statusCode;
@@ -117,7 +117,7 @@ bool CgiResponse::parseHeaderBlock(const std::string& headerBlock) {
 	return true;
 }
 
-bool CgiResponse::parse(const std::vector<char>& rawOutput) {
+bool CgiResponse::parseCgi(const std::vector<char>& rawOutput) {
 	_statusCode = 200;
 	_headers.clear();
 	_body.clear();

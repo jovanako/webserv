@@ -1,34 +1,5 @@
 #include "CgiRequest.hpp"
 
-static std::string toLowerCopy(const std::string& value) {
-	std::string lowerValue = value;
-	for (size_t i = 0; i < lowerValue.length(); ++i) {
-		lowerValue[i] = static_cast<char>(std::tolower(
-			static_cast<unsigned char>(lowerValue[i])));
-	}
-	return lowerValue;
-}
-
-static std::string formatHttpHeaderEnvKey(const std::string& headerKey) {
-	std::string envVarName = "HTTP_";
-	for (size_t i = 0; i < headerKey.length(); ++i) {
-		if (headerKey[i] == '-') {
-			envVarName += '_';
-		} else {
-			envVarName += static_cast<char>(std::toupper(
-				static_cast<unsigned char>(headerKey[i])));
-		}
-	}
-	return envVarName;
-}
-
-static bool isSkippedHttpHeader(const std::string& headerKey) {
-	return headerKey == "content-length"
-		|| headerKey == "content-type"
-		|| headerKey == "transfer-encoding"
-		|| headerKey == "proxy";
-}
-
 CgiRequest::CgiRequest()
 	: _body(NULL) {}
 
@@ -70,6 +41,33 @@ CgiRequest& CgiRequest::operator=(const CgiRequest& other) {
 }
 
 CgiRequest::~CgiRequest() {}
+
+static std::string toLowerCopy(const std::string& value) {
+	std::string lowerValue = value;
+	for (size_t i = 0; i < lowerValue.length(); ++i) {
+		lowerValue[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(lowerValue[i])));
+	}
+	return lowerValue;
+}
+
+static std::string formatHttpHeaderEnvKey(const std::string& headerKey) {
+	std::string envVarName = "HTTP_";
+	for (size_t i = 0; i < headerKey.length(); ++i) {
+		if (headerKey[i] == '-') {
+			envVarName += '_';
+		} else {
+			envVarName += static_cast<char>(std::toupper(static_cast<unsigned char>(headerKey[i])));
+		}
+	}
+	return envVarName;
+}
+
+static bool isSkippedHttpHeader(const std::string& headerKey) {
+	return headerKey == "content-length"
+		|| headerKey == "content-type"
+		|| headerKey == "transfer-encoding"
+		|| headerKey == "proxy";
+}
 
 const std::string& CgiRequest::getExecutable() const {
 	return _executable;

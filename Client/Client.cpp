@@ -353,7 +353,7 @@ void Client::handleCgiPipeWait() {
 
 	if (state == CgiExecutor::CGI_COMPLETE) {
 		CgiResponse cgiResp;
-		if (!cgiResp.parse(_cgiExecutor.getOutputBuffer())) {
+		if (!cgiResp.parseCgi(_cgiExecutor.getOutputBuffer())) {
 			_cgiExecutor.cleanup();
 			setupErrorResponse(502);
 			return;

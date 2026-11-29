@@ -25,7 +25,7 @@ class CgiResponse {
 		CgiResponse& operator=(const CgiResponse& other);
 		~CgiResponse();
 
-		bool	parse(const std::vector<char>& rawOutput);
+		bool	parseCgi(const std::vector<char>& rawOutput);
 		void	applyTo(HttpResponse& response) const;
 
 		int											getStatusCode() const;
