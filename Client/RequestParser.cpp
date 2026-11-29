@@ -1,7 +1,7 @@
 #include "RequestParser.hpp"
 
 RequestParser::RequestParser() {}
-RequestParser::~RequestParser() {}
+
 RequestParser::RequestParser(const RequestParser& other) {
     *this = other;
 }
@@ -13,6 +13,8 @@ RequestParser& RequestParser::operator=(const RequestParser& other) {
     }
     return *this;
 }
+
+RequestParser::~RequestParser() {}
 
 void RequestParser::appendData(const char* buf, ssize_t bytesRead) {
     _readBuffer.append(buf, bytesRead);
