@@ -434,7 +434,7 @@ bool ServerManager::waitForEvents() {
 		return false;
 	}
 
-	std::cerr << "Error: poll() failed: " << strerror(errno) << std::endl;
+	std::cerr << "Error: poll() failed: " << std::strerror(errno) << std::endl;
 	return false;
 }
 
