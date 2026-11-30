@@ -443,11 +443,12 @@ std::string HttpRequest::makeFullPath(const LocationConfig& matchedLocation, con
 	std::string path = matchedLocation.getPath();
 	std::string strippedUri = _uri;
 	if (_uri.find(path) == 0) {
-		strippedUri = _uri.substr(path.length());
+		strippedUri = _uri.substr(path.length()); //strips path from uri if at begining
 	}
 
-	std::string fullPath = baseDir;
+	std::string fullPath = baseDir; //either root or upload_store
 
+	//ensure one '/' between full path and strippedUri before concatenating
 	if (!fullPath.empty() && fullPath[fullPath.length() - 1] == '/') {
 		fullPath.erase(fullPath.length() - 1);
 	}

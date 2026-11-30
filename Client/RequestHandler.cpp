@@ -336,7 +336,6 @@ int RequestHandler::serveAutoindex(const LocationConfig& matchedLocation, const 
 	lengthStream << htmlBody.length();
 	response.setHeader("Content-Type", "text/html");
 	response.setHeader("Content-Length", lengthStream.str());
-	//todo build and send response
 	return 200;
 }
 
