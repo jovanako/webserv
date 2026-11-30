@@ -419,7 +419,7 @@ void ConfigParser::parseServerDirective(ServerConfig& server, const std::string&
 		parseUploadStore(server);
 	}
 	else if (directive == "cgi_pass") {
-		parseCgi(server);
+		parse(server);
 	}
 	else if (directive == "server_name") {
 		parseServerNames(server);
@@ -475,7 +475,7 @@ void ConfigParser::parseLocationDirective(LocationConfig& location, const std::s
 		parseMaxBodySize(location);
 	}
 	else if (directive == "cgi_pass"){
-		parseCgi(location);
+		parse(location);
 	}
 	else if (directive == "return") {
 		parseReturn(location);
@@ -592,7 +592,7 @@ void ConfigParser::parseUploadStore(T& config) {
 }
 
 template <typename T>
-void ConfigParser::parseCgi(T& config) {
+void ConfigParser::parse(T& config) {
 	std::string extension = getNextToken();
 	if (extension == ";") {
 		throw std::runtime_error("Config Error: 'cgi_pass' requires an extension argument (e.g., .py)");

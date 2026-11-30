@@ -117,7 +117,7 @@ bool CgiResponse::parseHeaderBlock(const std::string& headerBlock) {
 	return true;
 }
 
-bool CgiResponse::parseCgi(const std::vector<char>& rawOutput) {
+bool CgiResponse::parse(const std::vector<char>& rawOutput) {
 	_statusCode = 200;
 	_headers.clear();
 	_body.clear();

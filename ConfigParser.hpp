@@ -43,7 +43,7 @@ class ConfigParser {
 		template <typename T> void parseAutoindex(T& config);
 		template <typename T> void parseUploadStore(T& config);
 		template <typename T> void parseMaxBodySize(T& config);
-		template <typename T> void parseCgi(T& config);
+		template <typename T> void parse(T& config);
 		template <typename T> void parseReturn(T& config);
 		template <typename T> void parseErrorPage(T& config);
 		template <typename T> void parseAllowedMethods(T& config);
