@@ -122,7 +122,10 @@ bool RequestParser::storeParsedHeader(const std::string& key, const std::string&
 bool RequestParser::parseHeaderLine(const std::string& line, HttpResponse& response) {
     size_t colonPos = line.find(':');
     if (colonPos == std::string::npos) {
-        return true;
+        _request.setErrorCode(400);
+        _request.setRequestState(HttpRequest::PARSE_ERROR);
+        response.setStatusCode(400);
+        return false;
     }
 
     std::string key = line.substr(0, colonPos);
@@ -168,6 +171,20 @@ bool RequestParser::readChunkSize(size_t& lineEnd, size_t& chunkSize, HttpRespon
     size_t semiPos = hexSize.find(';');
     if (semiPos != std::string::npos) {
         hexSize = hexSize.substr(0, semiPos);
+        size_t end = hexSize.find_last_not_of(" \t");
+        hexSize = (end == std::string::npos) ? "" : hexSize.substr(0, end + 1);
+    }
+
+    if (hexSize.empty()) {
+        response.setStatusCode(400);
+        return false;
+    }
+
+    for (size_t i = 0; i < hexSize.length(); ++i) {
+        if(!std::isxdigit(static_cast<unsigned char>(hexSize[i]))) {
+            response.setStatusCode(400);
+            return false;
+        }
     }
 
     std::stringstream stream;

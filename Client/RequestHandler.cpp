@@ -319,7 +319,7 @@ static std::string generateAutoindex(const std::string& fullPath, const std::str
 
 int RequestHandler::serveAutoindex(const LocationConfig& matchedLocation, const std::string& fullPath, const std::string& uri, HttpResponse& response) const {
     if (!matchedLocation.getAutoindex()) {
-		return 404;
+		return 403;
 	}
 
 	std::string htmlBody = generateAutoindex(fullPath, uri);
@@ -377,7 +377,7 @@ int RequestHandler::serveExistingPath(const LocationConfig& matchedLocation, std
 	// check if it's a directory
 	if (S_ISDIR(pathStat.st_mode)) {
         int redirect = normalizeDirectoryRequest(uri, response);
-        if(redirect) {
+        if (redirect) {
 			return redirect;
 		}
 		if (!findIndexFile(matchedLocation, fullPath, pathStat)) {
