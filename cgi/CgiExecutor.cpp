@@ -159,6 +159,9 @@ void CgiExecutor::executeChild(const CgiRequest& cgiReq, int pipeReadFd, int pip
 	std::vector<char*> argv = cgiReq.buildArgv();
 	std::vector<char*> envp = cgiReq.buildEnvp();
 
+	std::signal(SIGPIPE, SIG_DFL);
+	std::signal(SIGTSTP, SIG_DFL);
+
 	execve(cgiReq.getExecutable().c_str(), &argv[0], &envp[0]);
 	std::exit(1);
 }

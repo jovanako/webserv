@@ -12,6 +12,7 @@ static void handleSignal(int sig) {
 
 static void setupSignals() {
 	std::signal(SIGPIPE, SIG_IGN);
+	std::signal(SIGTSTP, SIG_IGN);
 	std::signal(SIGINT, handleSignal);
 	std::signal(SIGTERM, handleSignal);
 	std::signal(SIGQUIT, handleSignal);

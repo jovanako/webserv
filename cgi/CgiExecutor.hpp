@@ -13,6 +13,7 @@
 #include <cstdlib>
 #include <iostream>
 #include "CgiRequest.hpp"
+#include <csignal>
 
 class CgiExecutor {
 	public:

@@ -122,7 +122,8 @@ std::string Client::extractHostName(const std::string& hostValue) const {
 
 void Client::applyVirtualHostSelection(const std::string& hostName) {
 	for (size_t i = 0; i < _virtualHosts.size(); ++i) {
-		if (_virtualHosts[i].getPort() == _server.getPort()) {
+		if (_virtualHosts[i].getPort() == _server.getPort()
+			&& _virtualHosts[i].getHost() == _server.getHost()) {
 			const std::vector<std::string>& serverNames = _virtualHosts[i].getServerNames();
 			bool matchFound = false;
 

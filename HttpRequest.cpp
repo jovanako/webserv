@@ -54,7 +54,7 @@ void HttpRequest::setMethod(const std::string& method) {
 	if (method == "GET" || method == "POST" || method == "DELETE") {
 		_method = method;
 	} else {
-		_errorCode = 405; // Not Allowed !! check if 501
+		_errorCode = 501; // 405 passes 42 tester
 		_parseState = PARSE_ERROR;
 	}
 }
@@ -141,6 +141,23 @@ void HttpRequest::setUri(const std::string& uri) {
 		return;
 	}
 	storeUriParts(uri);
+
+	for (size_t i = 0; i < _uri.length(); ++i) {
+		unsigned char c = static_cast<unsigned char>(_uri[i]);
+		if (c < 32 || c == 127) {
+			_errorCode = 400;
+			_parseState = PARSE_ERROR;
+			return;
+		}
+	}
+
+	int decodedError = validateUriStructure(_uri);
+	if (decodedError != 0) {
+		_errorCode = decodedError;
+		_parseState = PARSE_ERROR;
+		return;
+	}
+
 }
 
 void HttpRequest::setVersion(const std::string& version) {
